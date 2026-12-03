@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سرمایه‌یار</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: a two-column workbench, the questionnaire on the right and a live readiness report on the left; stacks on phones */
+:root{
+  --bg:#f5f6f3; --surface:#ffffff; --fg:#1c2421; --muted:#5c6964; --line:#dde2de;
+  --accent:#0f6b55; --accent-soft:#e2f1ec; --good:#1d7a45; --warn:#b26a00; --bad:#b3261e;
+  --good-soft:#e5f4ea; --warn-soft:#fbf0dc; --bad-soft:#fbe6e4;
+  --font:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --surface:#1a2220; --fg:#e7ece9; --muted:#9aa8a2; --line:#2c3733;
+  --accent:#4fc3a1; --accent-soft:#1d3a32; --good:#5fcf8c; --warn:#e9ad4c; --bad:#f2847b;
+  --good-soft:#1c3326; --warn-soft:#3a2d16; --bad-soft:#3d201e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --surface:#1a2220; --fg:#e7ece9; --muted:#9aa8a2; --line:#2c3733;
+  --accent:#4fc3a1; --accent-soft:#1d3a32; --good:#5fcf8c; --warn:#e9ad4c; --bad:#f2847b;
+  --good-soft:#1c3326; --warn-soft:#3a2d16; --bad-soft:#3d201e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.75;direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:20px}
+header h1{margin:0;font-size:1.9rem;font-weight:800;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.tag{display:inline-block;font-size:.75rem;background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:99px;margin-bottom:6px;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.panel h2{margin:0 0 12px;font-size:1.1rem}
+form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+label{display:grid;gap:4px;font-size:.88rem;font-weight:500}
+label small{color:var(--muted);font-weight:400}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+legend{font-size:.78rem;color:var(--muted);letter-spacing:.04em;margin-bottom:4px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:var(--accent);color:var(--surface)}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.dial{width:120px;height:120px;flex:none}
+.dial text{font-family:var(--font);fill:var(--fg)}
+.verdict{font-size:1.15rem;font-weight:800;margin:0}
+.verdict-sub{color:var(--muted);margin:0;font-size:.9rem}
+.axes{display:grid;gap:8px;margin-top:16px}
+.axis{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 3.2rem;gap:10px;align-items:center;font-size:.86rem}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.num{font-variant-numeric:tabular-nums;text-align:left;color:var(--muted)}
+.route{margin-top:18px;padding:14px;border-radius:10px;background:var(--accent-soft)}
+.route b{color:var(--accent)}
+.route p{margin:4px 0 0;font-size:.9rem}
+h3{font-size:.95rem;margin:20px 0 8px}
+ol.gaps{margin:0;padding-inline-start:0;list-style:none;display:grid;gap:8px;counter-reset:g}
+ol.gaps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:.88rem}
+.pill{font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:99px;height:fit-content;white-space:nowrap}
+.p-bad{background:var(--bad-soft);color:var(--bad)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-good{background:var(--good-soft);color:var(--good)}
+.gaps b{display:block}
+.ai{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.draft{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.9rem;min-height:3rem}
+.note{font-size:.78rem;color:var(--muted)}
+footer{font-size:.78rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">نسخه‌ی اول · نمونه</span>
+    <h1>سرمایه‌یار</h1>
+    <p>به چند سؤال درباره‌ی شرکتتان جواب بدهید تا ببینید برای گرفتن تأمین مالی چقدر آماده‌اید، کدام مسیر به شما می‌خورد و پیش از ارسال پرونده چه کارهایی باید انجام بدهید. فرم با اطلاعات یک شرکت نمونه پر شده است.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="q-title">
+      <h2 id="q-title">اطلاعات شرکت</h2>
+      <form id="f">
+        <fieldset>
+          <legend>هویت و سابقه</legend>
+          <div class="row">
+            <label>نام شرکت یا برند<input id="name" value="کارگاه سفال‌سازی نمونه"></label>
+            <label>حوزه‌ی فعالیت<input id="field" value="تولید ظروف سرامیکی"></label>
+          </div>
+          <div class="row">
+            <label>شخصیت حقوقی
+              <select id="entity">
+                <option value="company" selected>شرکت ثبت‌شده (سهامی خاص یا مسئولیت محدود)</option>
+                <option value="coop">تعاونی</option>
+                <option value="person">کسب‌وکار به نام شخص حقیقی</option>
+                <option value="none">هنوز ثبت نشده</option>
+              </select></label>
+            <label>سال تأسیس (شمسی)<input id="year" type="number" inputmode="numeric" value="1400" min="1300" max="1405"></label>
+          </div>
+          <div class="row">
+            <label>آخرین آگهی تغییرات روزنامه‌ی رسمی با وضعیت فعلی می‌خواند؟
+              <select id="gazette"><option value="yes" selected>بله، به‌روز است</option><option value="no">نه، تغییرات ثبت نشده</option><option value="unknown">نمی‌دانم</option></select></label>
+            <label>مجوز فعالیت (پروانه، جواز یا مجوز صنفی)
+              <select id="license"><option value="yes" selected>دارم و معتبر است</option><option value="expired">دارم ولی منقضی شده</option><option value="no">ندارم</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>وضعیت مالی</legend>
+          <div class="row">
+            <label>فروش سال گذشته <small>میلیارد تومان</small><input id="sales" type="number" inputmode="decimal" value="18" min="0" step="0.5"></label>
+            <label>نتیجه‌ی سال گذشته
+              <select id="profit"><option value="profit" selected>سود</option><option value="even">سربه‌سر</option><option value="loss">زیان</option></select></label>
+          </div>
+          <label>صورت‌های مالی
+            <select id="statements">
+              <option value="audited">حسابرسی‌شده</option>
+              <option value="prepared" selected>تهیه‌شده، ولی حسابرسی نشده</option>
+              <option value="tax">فقط اظهارنامه‌ی مالیاتی</option>
+              <option value="none">هیچ‌کدام</option>
+            </select></label>
+          <label>ضمانتی که می‌توانید بدهید
+            <select id="guarantee">
+              <option value="bank">ضمانت‌نامه‌ی بانکی یا بیمه‌ای</option>
+              <option value="property" selected>وثیقه‌ی ملکی</option>
+              <option value="cheque">فقط چک و سفته</option>
+              <option value="none">ضمانتی ندارم</option>
+            </select></label>
+        </fieldset>
+        <fieldset>
+          <legend>درخواست</legend>
+          <div class="row">
+            <label>مبلغ مورد نیاز <small>میلیارد تومان</small><input id="amount" type="number" inputmode="decimal" value="8" min="0" step="0.5"></label>
+            <label>پول برای چه کاری است؟
+              <select id="use">
+                <option value="wc" selected>سرمایه در گردش (خرید مواد، تولید)</option>
+                <option value="equip">خرید تجهیزات</option>
+                <option value="product">ساخت یا توسعه‌ی محصول جدید</option>
+                <option value="consumer">فروش اقساطی به مشتری نهایی</option>
+              </select></label>
+          </div>
+        </fieldset>
+        <div class="btns">
+          <button type="button" class="ghost" id="reset">پاک کردن فرم</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="r-title" aria-live="polite">
+      <h2 id="r-title">گزارش آمادگی</h2>
+      <div class="score">
+        <svg class="dial" viewBox="0 0 120 120" role="img" aria-label="امتیاز آمادگی">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/>
+          <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
+          <text id="scoreText" x="60" y="66" text-anchor="middle" font-size="28" font-weight="800">0</text>
+          <text x="60" y="86" text-anchor="middle" font-size="11" fill="var(--muted)">از ۱۰۰</text>
+        </svg>
+        <div style="min-width:0;flex:1">
+          <p class="verdict" id="verdict"></p>
+          <p class="verdict-sub" id="verdictSub"></p>
+        </div>
+      </div>
+      <div class="axes" id="axes"></div>
+      <div class="route" id="route"></div>
+      <h3>کارهایی که پیش از ارسال پرونده باید انجام شود</h3>
+      <ol class="gaps" id="gaps"></ol>
+
+      <div class="ai">
+        <h3 style="margin-top:0">پیش‌نویس خلاصه‌ی طرح</h3>
+        <div class="btns" style="margin-bottom:8px">
+          <button type="button" id="aiBtn">نوشتن با هوش مصنوعی</button>
+          <button type="button" class="ghost" id="copyBtn">کپی متن</button>
+        </div>
+        <div class="draft" id="draft"></div>
+        <p class="note" id="aiNote">این متن یک پیش‌نویس است و جای بررسی کارشناس را نمی‌گیرد.</p>
+      </div>
+    </section>
+  </div>
+  <footer>معیارها بر اساس شرایط رایج پذیرش در پلتفرم‌های تأمین مالی تنظیم شده‌اند و هر پلتفرم ممکن است شرط‌های خودش را داشته باشد.</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fa = n => Number(n).toLocaleString('fa-IR');
+const THIS_YEAR = 1405;
+const defaults = {};
+document.querySelectorAll('#f input,#f select').forEach(el => defaults[el.id] = el.value);
+
+function read(){
+  const v = {}; document.querySelectorAll('#f input,#f select').forEach(el => v[el.id] = el.value);
+  v.sales = parseFloat(v.sales)||0; v.amount = parseFloat(v.amount)||0; v.year = parseInt(v.year)||THIS_YEAR;
+  v.age = Math.max(0, THIS_YEAR - v.year); return v;
+}
+
+function assess(v){
+  const gaps = [];
+  // 1. legal (15)
+  let legal = {company:10,coop:10,person:3,none:0}[v.entity];
+  if (v.entity==='person'||v.entity==='none') gaps.push(['bad','ثبت شرکت','بیشتر پلتفرم‌ها فقط با شخص حقوقی قرارداد می‌بندند. یک شرکت سهامی خاص یا مسئولیت محدود ثبت کنید.']);
+  if (v.gazette==='yes') legal+=3; else gaps.push([v.gazette==='no'?'bad':'warn','به‌روز کردن آگهی روزنامه‌ی رسمی','تغییرات مدیران، صاحبان امضا و سهامداران باید ثبت و آگهی شده باشد، وگرنه پرونده در بررسی حقوقی متوقف می‌شود.']);
+  if (v.license==='yes') legal+=2; else gaps.push([v.license==='no'?'warn':'warn','تمدید یا گرفتن مجوز فعالیت','مجوز معتبر مرتبط با حوزه‌ی کار را آماده کنید.']);
+  // 2. history (15)
+  const hist = v.age<1?0:v.age<2?8:v.age<3?12:15;
+  if (v.age<1) gaps.push(['bad','سابقه‌ی فعالیت کم','کمتر از یک سال سابقه دارید. مسیر شتاب‌دهنده یا سرمایه‌گذار خطرپذیر مناسب‌تر است.']);
+  // 3. sales & profit (20)
+  let sp = v.sales<=0?0:v.sales<2?5:v.sales<10?10:14;
+  sp += {profit:6,even:3,loss:0}[v.profit];
+  if (v.sales<=0) gaps.push(['bad','نبود فروش ثبت‌شده','فاکتورها و گردش حساب را جمع کنید تا فروش واقعی قابل اثبات باشد.']);
+  if (v.profit==='loss') gaps.push(['warn','زیان سال گذشته','دلیل زیان و برنامه‌ی رسیدن به سود را در یک صفحه توضیح دهید.']);
+  // 4. transparency (20)
+  const tr = {audited:20,prepared:12,tax:6,none:0}[v.statements];
+  if (v.statements!=='audited') gaps.push([v.statements==='none'?'bad':'warn','صورت‌های مالی حسابرسی‌شده', v.statements==='prepared'?'صورت‌های مالی آماده است؛ برای حسابرسی آن با یک مؤسسه‌ی حسابرسی معتمد قرارداد ببندید.':'صورت‌های مالی سال گذشته را تهیه و حسابرسی کنید. بدون آن، اعتبارسنجی تقریباً ممکن نیست.']);
+  // 5. guarantee (20)
+  const gu = {bank:20,property:14,cheque:6,none:0}[v.guarantee];
+  if (v.guarantee==='cheque'||v.guarantee==='none') gaps.push(['bad','ضمانت کافی','بسیاری از پلتفرم‌ها ضمانت‌نامه‌ی بانکی یا بیمه‌ای می‌خواهند. از بانک عامل خود درباره‌ی صدور ضمانت‌نامه بپرسید.']);
+  // 6. amount fit (10)
+  const ratio = v.sales>0 ? v.amount/v.sales : 9;
+  const fit = ratio<=0.3?10:ratio<=0.6?5:0;
+  const cap = Math.round(v.sales*0.3*10)/10;
+  if (fit<10 && v.sales>0) gaps.push([fit===0?'bad':'warn','تناسب مبلغ با فروش',`مبلغ درخواستی ${fa(Math.round(ratio*100))}٪ فروش سالانه است. سقف منطقی حدود ${fa(cap)} میلیارد تومان است؛ یا مبلغ را کم کنید یا آن را در دو مرحله بگیرید.`]);
+
+  const axes = [['وضعیت حقوقی',legal,15],['سابقه',hist,15],['فروش و سودآوری',sp,20],['شفافیت مالی',tr,20],['ضمانت',gu,20],['تناسب مبلغ',fit,10]];
+  const total = axes.reduce((s,a)=>s+a[1],0);
+
+  // route
+  let route;
+  if (v.entity==='none'||v.entity==='person'||v.age<1)
+    route = ['شتاب‌دهنده یا سرمایه‌گذار خطرپذیر','کسب‌وکار هنوز شرط‌های پایه‌ی تأمین مالی بدهی را ندارد. ورود به یک مرکز نوآوری یا شتاب‌دهنده و گرفتن سرمایه در ازای سهم، قدم منطقی بعدی است.'];
+  else if (v.use==='consumer')
+    route = ['فروش اقساطی از طریق کارت اعتباری خرید','وقتی مشکل اصلی این است که مشتری نهایی پول نقد ندارد، اتصال به یک طرح اعتبار خرید یا اقساط کارتی فروش را بالا می‌برد، بدون این‌که شرکت بدهی بگیرد.'];
+  else if (v.use==='product' && tr<12)
+    route = ['تأمین مالی جمعی مبتنی بر پاداش یا پیش‌فروش','برای محصول جدید با سابقه‌ی مالی محدود، پیش‌فروش به حامیان هم پول می‌آورد و هم تقاضا را می‌سنجد.'];
+  else if (total>=70 && v.guarantee==='bank')
+    route = ['تأمین مالی جمعی','شرط‌های اصلی را دارید. با تکمیل موارد زیر، پرونده برای ارسال به پلتفرم تأمین مالی جمعی آماده است.'];
+  else if (total>=55)
+    route = ['تأمین مالی جمعی، پس از رفع کمبودها','مسیر مناسب شما تأمین مالی جمعی است، ولی پیش از ارسال باید کمبودهای قرمز را برطرف کنید تا پرونده رد نشود.'];
+  else
+    route = ['آماده‌سازی پرونده پیش از هر درخواست','امتیاز هنوز پایین است. بهتر است سه ماه روی کارهای زیر وقت بگذارید و دوباره بسنجید.'];
+
+  const order = {bad:0,warn:1,good:2};
+  gaps.sort((a,b)=>order[a[0]]-order[b[0]]);
+  return {axes,total,route,gaps,cap,ratio};
+}
+
+let last;
+function render(){
+  const v = read(); const r = assess(v); last = {v,r};
+  $('scoreText').textContent = fa(r.total);
+  $('arc').setAttribute('stroke-dashoffset', 314.16*(1-r.total/100));
+  const col = r.total>=70?'var(--good)':r.total>=50?'var(--warn)':'var(--bad)';
+  $('arc').setAttribute('stroke', col);
+  $('verdict').textContent = r.total>=70?'آماده با چند اصلاح کوچک':r.total>=50?'نیمه‌آماده':'هنوز آماده نیست';
+  $('verdictSub').textContent = `${fa(r.gaps.filter(g=>g[0]==='bad').length)} مورد جدی و ${fa(r.gaps.filter(g=>g[0]==='warn').length)} مورد قابل بهبود پیدا شد.`;
+  const ax = $('axes'); ax.textContent='';
+  r.axes.forEach(([n,s,m])=>{
+    const p = s/m; const c = p>=.75?'var(--good)':p>=.4?'var(--warn)':'var(--bad)';
+    const d = document.createElement('div'); d.className='axis';
+    const l = document.createElement('span'); l.textContent=n;
+    const b = document.createElement('div'); b.className='bar'; const i=document.createElement('i'); i.style.width=(p*100)+'%'; i.style.background=c; b.append(i);
+    const nm = document.createElement('span'); nm.className='num'; nm.textContent=`${fa(s)}/${fa(m)}`;
+    d.append(l,b,nm); ax.append(d);
+  });
+  const rt = $('route'); rt.textContent='';
+  const t = document.createElement('div'); t.innerHTML='مسیر پیشنهادی: '; const bb=document.createElement('b'); bb.textContent=r.route[0]; t.append(bb);
+  const pp = document.createElement('p'); pp.textContent=r.route[1]; rt.append(t,pp);
+  const g = $('gaps'); g.textContent='';
+  if (!r.gaps.length){ const li=document.createElement('li'); const s=document.createElement('span'); s.className='pill p-good'; s.textContent='کامل'; const d=document.createElement('div'); d.textContent='کمبود جدی پیدا نشد. پرونده را برای پلتفرم ارسال کنید.'; li.append(s,d); g.append(li); }
+  r.gaps.forEach(([lvl,title,act])=>{
+    const li=document.createElement('li'); const s=document.createElement('span'); s.className='pill p-'+lvl; s.textContent= lvl==='bad'?'جدی':'بهبود';
+    const d=document.createElement('div'); const b=document.createElement('b'); b.textContent=title; d.append(b, document.createTextNode(act)); li.append(s,d); g.append(li);
+  });
+  $('draft').textContent = templateDraft(v,r);
+}
+
+function templateDraft(v,r){
+  const useTxt = {wc:'تأمین سرمایه در گردش و خرید مواد اولیه',equip:'خرید تجهیزات',product:'ساخت و توسعه‌ی محصول جدید',consumer:'فروش اقساطی به مشتری نهایی'}[v.use];
+  return `${v.name || 'این شرکت'} در حوزه‌ی ${v.field || '...'} از سال ${fa(v.year)} فعالیت می‌کند و در سال گذشته ${fa(v.sales)} میلیارد تومان فروش داشته است. شرکت برای ${useTxt}، ${fa(v.amount)} میلیارد تومان تأمین مالی می‌خواهد. امتیاز آمادگی فعلی ${fa(r.total)} از ۱۰۰ است و مسیر پیشنهادی «${r.route[0]}» است.`;
+}
+
+let sample = null;
+(async()=>{ try{ sample = await window.claude?.use?.('sample'); }catch(e){ sample=null; }
+  if(!sample){ $('aiBtn').hidden = true; $('aiNote').textContent='این متن از روی پاسخ‌های فرم ساخته شده و یک پیش‌نویس است.'; } })();
+
+let ctrl;
+$('aiBtn').addEventListener('click', async ()=>{
+  if(!sample||!last) return;
+  ctrl?.abort(); ctrl = new AbortController();
+  const {v,r} = last; const btn=$('aiBtn'); btn.disabled=true; btn.textContent='در حال نوشتن...';
+  const prompt = `تو کارشناس پذیرش طرح در یک پلتفرم تأمین مالی جمعی در ایران هستی. از روی داده‌های زیر یک «خلاصه‌ی طرح» فارسی و رسمی در یک پاراگراف (حداکثر ۱۲۰ کلمه) بنویس که متقاضی بتواند در فرم درخواست بگذارد. عدد نساز و فقط از داده‌ها استفاده کن. بعد از آن، زیر عنوان «سه پیشنهاد برای قوی‌تر شدن پرونده:» سه جمله‌ی کوتاه و عملی بنویس. فقط متن نهایی را بده، بدون مقدمه.
+داده‌ها:
+نام: ${v.name}
+حوزه: ${v.field}
+سال تأسیس: ${v.year}
+شخصیت حقوقی: ${$('entity').selectedOptions[0].text}
+فروش سال گذشته: ${v.sales} میلیارد تومان، نتیجه: ${$('profit').selectedOptions[0].text}
+صورت‌های مالی: ${$('statements').selectedOptions[0].text}
+ضمانت: ${$('guarantee').selectedOptions[0].text}
+مبلغ درخواستی: ${v.amount} میلیارد تومان برای ${$('use').selectedOptions[0].text}
+امتیاز آمادگی: ${r.total} از ۱۰۰
+مسیر پیشنهادی: ${r.route[0]}
+کمبودها: ${r.gaps.map(g=>g[1]).join('، ') || 'ندارد'}`;
+  try{
+    await sample(prompt,{signal:ctrl.signal,cache:false,modelTier:'quick',onText:({text})=>{ $('draft').textContent=text; }})
+      .then(res=>{ $('draft').textContent=res.text; });
+    $('aiNote').textContent='نوشته‌شده با هوش مصنوعی از روی پاسخ‌های شما. پیش از ارسال، عددها را دوباره چک کنید.';
+  }catch(e){
+    if(e?.code==='not_granted'){ btn.hidden=true; }
+    $('aiNote').textContent = e?.code==='rate_limited' ? 'درخواست‌ها زیاد بود. کمی بعد دوباره امتحان کنید.' : 'نوشتن با هوش مصنوعی انجام نشد. متن قالبی بالا را می‌توانید استفاده کنید.';
+    $('draft').textContent = templateDraft(v,r);
+  }finally{ btn.disabled=false; btn.textContent='نوشتن با هوش مصنوعی'; }
+});
+
+$('copyBtn').addEventListener('click', ()=>{
+  const t=$('draft').textContent;
+  navigator.clipboard?.writeText(t).then(()=>{ $('copyBtn').textContent='کپی شد'; setTimeout(()=>$('copyBtn').textContent='کپی متن',1500); })
+    .catch(()=>{ const s=window.getSelection(); const rg=document.createRange(); rg.selectNodeContents($('draft')); s.removeAllRanges(); s.addRange(rg); });
+});
+$('reset').addEventListener('click', ()=>{
+  document.querySelectorAll('#f input').forEach(el=>{ el.value = el.type==='number' ? '' : ''; });
+  $('year').value = THIS_YEAR; render();
+});
+document.getElementById('f').addEventListener('input', render);
+document.getElementById('f').addEventListener('submit', e=>e.preventDefault());
+render();
+</script>
+
+</body>
+</html>
